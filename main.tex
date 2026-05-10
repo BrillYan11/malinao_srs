@@ -1,0 +1,767 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{setspace}
+
+\onehalfspacing
+
+\begin{document}
+
+% =========================================================
+% TITLE PAGE
+% =========================================================
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Large \textbf{System Requirements Specification (SRS)}}\\[1.5cm]
+
+    {\large \textbf{Project Name:}}\\[0.3cm]
+    {\Large \textbf{DIGITAL FARMERS' PRODUCE SYSTEM:}}\\
+    {\Large \textbf{A CLOUD-BASED PLATFORM FOR OPTIMIZING}}\\
+    {\Large \textbf{CROP MANAGEMENT AND MARKET LINKAGES}}\\[1.5cm]
+
+    {\large \textbf{Version 1.0}}\\[1cm]
+
+    {\large Prepared by: \textbf{Bryan Malinao}}\\[0.5cm]
+    {\large Date: \textbf{2025-12-17}}\\
+
+    \vfill
+\end{titlepage}
+
+% =========================================================
+% REVISION HISTORY
+% =========================================================
+
+\section*{Revision History}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{3cm}p{2cm}p{9cm}}
+\hline
+\hline
+\textbf{Date} & \textbf{Version} & \textbf{Description / Changes Made} \\
+\hline
+2025-09-23 & 1.0 & Initial draft of the System Requirements Specification. \\
+2025-12-31 & 1.1 & Added language selection and SMS notification support. \\
+2026-04-20 & 1.2 & Finalized Resource Request requirement and documentation. \\
+2026-05-09 & 1.3 & Completed assumptions, dependencies, glossary, traceability matrix, and change history. \\
+\hline
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+
+\tableofcontents
+\newpage
+
+\listoffigures
+\newpage
+
+\listoftables
+\newpage
+
+% =========================================================
+% 1 INTRODUCTION
+% =========================================================
+
+\section{Introduction}
+
+\subsection{Purpose}
+
+The purpose of this System Requirements Specification is to define the functional and non-functional requirements of the Digital Farmers' Produce System. The project aims to develop a cloud-based platform that optimizes seasonal crop management and strengthens market linkages among farmers in the Municipality of Sinacaban, Misamis Occidental. The system is intended to improve productivity, reduce post-harvest losses, support better agricultural coordination, and increase income opportunities through digital connectivity.
+
+This SRS is intended for the following stakeholders:
+
+\begin{itemize}
+    \item \textbf{Development Team} -- to design, implement, and maintain the system.
+    \item \textbf{QA Testers} -- to validate system features against acceptance criteria.
+    \item \textbf{Business Stakeholders} -- including the local government unit and Department of Agriculture/Municipal Agriculture Office personnel, to ensure alignment with agricultural program goals.
+    \item \textbf{User Representatives} -- including farmers and buyers, to verify whether the system is useful, usable, and appropriate for actual agricultural transactions and monitoring.
+\end{itemize}
+
+\subsection{Scope}
+
+The Digital Farmers' Produce System is a cloud-based web application designed to support crop posting, buyer discovery, resource request management, communication, notifications, and agricultural monitoring.
+
+\subsubsection{In Scope}
+
+The following features are included in the scope of the system:
+
+\begin{itemize}
+    \item Farmer product posting and availability scheduling.
+    \item Buyer discovery and direct messaging to farmers.
+    \item Seasonal crop calendar and basic price or volume trend snapshots.
+    \item Barangay-level stock monitoring.
+    \item Role-based access for farmers, buyers, DA/MAO staff, and administrators.
+    \item Decision support through basic analytics and trend reports.
+    \item In-app notifications and optional SMS/e-mail notifications.
+    \item Audit logs and basic governance dashboards.
+    \item Resource request submission and approval workflow.
+    \item CSV export for reporting and offline spreadsheet analysis.
+\end{itemize}
+
+\subsubsection{Out of Scope}
+
+The following features are not included in the initial version of the system:
+
+\begin{itemize}
+    \item Online payments and escrow services.
+    \item Logistics or delivery management.
+    \item Complex price forecasting or advanced machine learning models.
+    \item Non-agricultural barangay services such as HR, payroll, or general municipal transactions.
+    \item Full e-commerce checkout and payment settlement.
+\end{itemize}
+
+\subsection{Definitions, Acronyms, and Abbreviations}
+
+\begin{table}[htbp]
+\centering
+\caption{Definitions, Acronyms, and Abbreviations}
+\begin{tabular}{p{4cm}p{10cm}}
+\hline
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+API & Application Programming Interface. \\
+DA & Department of Agriculture. \\
+DFPS & Digital Farmers' Produce System. \\
+GSM Module & Global System for Mobile Communications hardware used for SMS sending. \\
+LGU & Local Government Unit. \\
+MAO & Municipal Agriculture Office. \\
+NFR & Non-Functional Requirement. \\
+PWA & Progressive Web App. \\
+RBAC & Role-Based Access Control. \\
+SRS & System Requirements Specification. \\
+UI/UX & User Interface and User Experience. \\
+\hline
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{References}
+
+The following references and project documents were used in preparing this SRS:
+
+\begin{itemize}
+    \item Project manuscript for the Digital Farmers' Produce System.
+    \item User acceptance survey questionnaire based on the Technology Acceptance Model.
+    \item Functional and non-functional testing plan.
+    \item System diagrams including infrastructure architecture, ERD, use case diagram, context diagram, and data flow diagram.
+    \item PHP, MySQL, Flight microframework, Bootstrap 5, and PWA documentation.
+    \item OWASP ZAP documentation for web application security testing.
+\end{itemize}
+
+% =========================================================
+% 2 OVERALL DESCRIPTION
+% =========================================================
+
+\section{Overall Description}
+
+\subsection{Product Perspective}
+
+The Digital Farmers' Produce System is a cloud-hosted, role-based web application with Progressive Web App features. It is designed to connect farmers, buyers, Department of Agriculture/Municipal Agriculture Office personnel, and system administrators in one platform.
+
+The system supports agricultural coordination by allowing farmers to post available crops, buyers to search for produce, DA/MAO personnel to monitor listings and resource requests, and administrators to manage users and system configuration. It is designed for rural agricultural settings where users may have varying levels of digital literacy and may rely on mobile devices with intermittent connectivity.
+
+\subsection{Product Functions}
+
+The major functions of the system include:
+
+\begin{itemize}
+    \item Authentication and role-based access control.
+    \item Farmer inventory and seasonal crop posting.
+    \item Buyer search and discovery.
+    \item Direct messaging between users.
+    \item Announcements and advisories from DA/MAO personnel.
+    \item Resource request submission and tracking.
+    \item DA/MAO dashboard metrics and monitoring.
+    \item CSV export of product listings.
+    \item Notifications and reminders.
+    \item SMS alerts for official announcements and DA subsidy notifications.
+    \item Audit logging and basic governance metrics.
+\end{itemize}
+
+\subsection{User Classes and Characteristics}
+
+\subsubsection{Farmer}
+
+Farmers are users who post available produce, manage crop listings, submit resource requests, and communicate with buyers or DA/MAO personnel. They may have low to moderate digital literacy and may access the system using smartphones. The system supports mobile-first forms, simplified labels, Cebuano language support, and SMS notifications to improve accessibility.
+
+\subsubsection{Buyer}
+
+Buyers include retailers, traders, institutions, and consumers who need to search for available agricultural products. They require fast search and filtering, reliable product information, and direct communication with farmers.
+
+\subsubsection{DA/MAO Staff}
+
+DA/MAO staff are agriculture office personnel who monitor crop listings, respond to resource requests, send announcements, generate reports, and review agricultural information at the municipal or barangay level. They may use desktop or laptop browsers for administrative tasks.
+
+\subsubsection{Administrator}
+
+The administrator manages system configuration, user accounts, access control, data quality, backup, and overall system maintenance.
+
+\subsection{Operating Environment}
+
+The system will operate in the following environment:
+
+\begin{itemize}
+    \item \textbf{Hosting/Deployment:} GoDaddy shared or cloud hosting with HTTPS/SSL and managed domain.
+    \item \textbf{Runtime:} PHP 8.x with the Flight microframework and Composer.
+    \item \textbf{Database:} MySQL database hosted through the selected hosting provider.
+    \item \textbf{Client:} Bootstrap 5 responsive user interface accessible through modern web browsers such as Chrome, Edge, Firefox, and Safari.
+    \item \textbf{Mobile Access:} Android and iOS browsers.
+    \item \textbf{Communication:} REST-like endpoints over HTTPS using server-rendered HTML pages and form posts.
+    \item \textbf{GSM Gateway:} Node.js SMS server with GSM hardware or modem for sending SMS notifications.
+\end{itemize}
+
+\subsection{Constraints}
+
+The system is subject to the following constraints:
+
+\begin{itemize}
+    \item Compliance with the Philippine Data Privacy Act and minimal collection of personally identifiable information.
+    \item Shared hosting limitations, including limited server resources and restrictions on long-running processes.
+    \item Intermittent internet connectivity among rural users.
+    \item Dependence on user-submitted data for crop availability, price, and quantity accuracy.
+    \item Initial deployment limited to the Municipality of Sinacaban.
+    \item Online payment and logistics are not included in the initial version.
+\end{itemize}
+
+% =========================================================
+% 3 FUNCTIONAL REQUIREMENTS
+% =========================================================
+
+\section{Functional Requirements}
+
+\subsection{FR-01: Authentication and RBAC}
+
+The system shall provide login functionality using username and password. It shall enforce session management, CSRF protection, and role-based access control for farmers, buyers, DA/MAO staff, and administrators.
+
+\textbf{Priority:} Must Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Users can log in using valid credentials.
+    \item Invalid login attempts are rejected with appropriate error messages.
+    \item Users are redirected to dashboards based on their assigned role.
+    \item Restricted pages cannot be accessed by unauthorized users.
+\end{itemize}
+
+\subsection{FR-02: Product Categories}
+
+The system shall maintain standard product categories for crop classification and filtering.
+
+\textbf{Priority:} Must Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Category list loads correctly in product forms and filters.
+    \item Category names are unique.
+    \item Product listings can be assigned to valid categories.
+\end{itemize}
+
+\subsection{FR-03: Farmer Listings CRUD}
+
+The system shall allow farmers to create, view, update, delete, and deactivate product listings. Each listing shall include product name, description, category, quantity, unit, price, image, status, and posted date.
+
+\textbf{Priority:} Must Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Farmers can create valid product listings.
+    \item Farmers can edit and deactivate only their own listings.
+    \item Uploaded images are stored and displayed correctly.
+    \item Listing status updates appear immediately.
+\end{itemize}
+
+\subsection{FR-04: Buyer Search and Discovery}
+
+The system shall provide product searching and filtering using text query, category, price range, location, sorting, and pagination.
+
+\textbf{Priority:} Must Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Search results reflect the entered query and selected filters.
+    \item Buyers can view product details.
+    \item Pagination displays results in manageable groups.
+    \item Search response time remains acceptable under normal test conditions.
+\end{itemize}
+
+\subsection{FR-05: Messaging}
+
+The system shall allow users to send and receive messages through an inbox-style interface.
+
+\textbf{Priority:} Must Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Messages are delivered to the intended receiver.
+    \item Users can view messages in their inbox.
+    \item Only conversation participants can access message contents.
+    \item Read and unread message indicators update properly.
+\end{itemize}
+
+\subsection{FR-06: Resource Requests}
+
+The system shall allow farmers to submit resource requests and DA/MAO officers to approve or reject requests with remarks.
+
+\textbf{Priority:} Should Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Farmers can submit resource requests.
+    \item DA/MAO staff can review submitted requests.
+    \item Request status changes are recorded.
+    \item Decision date, remarks, and processor information are stored.
+\end{itemize}
+
+\subsection{FR-07: DA Dashboard and Metrics}
+
+The system shall provide DA/MAO staff with dashboard metrics for products, categories, farmers, buyers, and resource requests.
+
+\textbf{Priority:} Should Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Dashboard loads within an acceptable time.
+    \item Metrics match database values.
+    \item DA/MAO staff can view summaries for monitoring and reporting.
+\end{itemize}
+
+\subsection{FR-08: CSV Export}
+
+The system shall allow authorized users to export filtered product listings as a CSV file.
+
+\textbf{Priority:} Should Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item CSV file opens correctly in spreadsheet software.
+    \item Exported row count matches filtered results.
+    \item Export includes relevant product listing details.
+\end{itemize}
+
+\subsection{FR-09: Validation and CSRF}
+
+The system shall apply server-side validation and require CSRF tokens for all actions that modify data.
+
+\textbf{Priority:} Must Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Invalid inputs return meaningful error messages.
+    \item CSRF token mismatch blocks the action.
+    \item Required fields are validated before submission.
+\end{itemize}
+
+\subsection{FR-10: Flash Messaging and UX}
+
+The system shall provide clear success and error messages after user actions.
+
+\textbf{Priority:} Should Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Users receive feedback after creating, updating, deleting, or submitting records.
+    \item Messages are clear and understandable.
+    \item Bootstrap components are used for consistent interface design.
+\end{itemize}
+
+\subsection{FR-11: SMS Notifications}
+
+The system shall send SMS alerts for official system announcements and DA subsidy notifications.
+
+\textbf{Priority:} Should Have
+
+\textbf{Acceptance Criteria:}
+\begin{itemize}
+    \item Farmers receive SMS alerts for official announcements.
+    \item DA subsidy-related notifications are sent through the configured SMS gateway.
+    \item SMS sending status is recorded or monitored.
+\end{itemize}
+
+% =========================================================
+% 4 NON-FUNCTIONAL REQUIREMENTS
+% =========================================================
+
+\section{Non-Functional Requirements}
+
+\subsection{Performance}
+
+\begin{itemize}
+    \item Main pages shall load within three to five seconds under normal testing conditions.
+    \item Search queries shall return results within an acceptable response time.
+    \item CSV exports shall be generated without exhausting server memory.
+    \item The system shall remain usable on low-end mobile devices and shared hosting environments.
+\end{itemize}
+
+\subsection{Security}
+
+\begin{itemize}
+    \item All access shall use HTTPS.
+    \item Session cookies shall be configured securely where supported.
+    \item Passwords shall be hashed using secure PHP password hashing.
+    \item Input validation and output escaping shall be applied to reduce SQL injection and cross-site scripting risks.
+    \item PDO prepared statements or equivalent database protections shall be used.
+    \item Server-side role checks shall be enforced on protected routes.
+    \item CSRF protection shall be applied to forms that modify data.
+\end{itemize}
+
+\subsection{Availability and Backup}
+
+\begin{itemize}
+    \item The system shall target high availability within the limits of the selected hosting provider.
+    \item Database backups shall be performed regularly.
+    \item Backup and recovery procedures shall be documented.
+    \item Recovery should be possible within a practical timeframe in case of data loss or hosting failure.
+\end{itemize}
+
+\subsection{Usability and Accessibility}
+
+\begin{itemize}
+    \item The system shall use Bootstrap 5 components for consistent and responsive design.
+    \item Screens shall use clear labels, simple navigation, and readable layouts.
+    \item The interface shall support mobile-first usage.
+    \item The system shall provide Cebuano language support where applicable.
+    \item Icons, visual cues, and simplified labels shall reduce reliance on long text.
+    \item SMS notifications shall help reach users without smartphones or stable internet access.
+\end{itemize}
+
+\subsection{Maintainability}
+
+\begin{itemize}
+    \item The system shall follow a clear folder structure.
+    \item Composer autoloading and PSR-4 organization shall be used where applicable.
+    \item Database credentials and configuration shall be separated from source code.
+    \item Controllers and models shall be kept small and maintainable.
+    \item Code changes shall be tracked using version control.
+\end{itemize}
+
+% =========================================================
+% 5 EXTERNAL INTERFACE REQUIREMENTS
+% =========================================================
+
+\section{External Interface Requirements}
+
+\subsection{User Interface}
+
+The user interface shall be built using Bootstrap 5, HTML, CSS, and JavaScript. It shall support desktop and mobile browsers. The main interface pages include:
+
+\begin{itemize}
+    \item \texttt{/login} for user authentication.
+    \item \texttt{/logout} for ending user sessions.
+    \item \texttt{/dashboard} for role-based dashboards.
+    \item \texttt{/products} for product management and listing.
+    \item \texttt{/products/create} for product creation.
+    \item \texttt{/requests} for resource request viewing and processing.
+    \item \texttt{/messages} for inbox and messaging functions.
+    \item \texttt{/export/products.csv} for CSV export.
+\end{itemize}
+
+\subsection{API and Routes}
+
+The system shall define routes using the Flight microframework. Routes shall map HTTP paths to controller functions that process requests, validate inputs, apply access control, and return the appropriate response.
+
+The system primarily uses server-rendered views and form posts. JSON endpoints may be added in future versions if needed.
+
+\subsection{Communications}
+
+All communication between client browsers and the server shall occur over HTTPS. Optional SMS integration shall be used for announcements and DA subsidy notifications. Future versions may include e-mail notification support.
+
+% =========================================================
+% 6 SYSTEM MODELS
+% =========================================================
+
+\section{System Models}
+
+\subsection{Infrastructure Architecture}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=0.90\textwidth,
+        height=0.45\textheight,
+        keepaspectratio
+    ]{Picture/infra.png}
+    \caption{Infrastructure Architecture}
+    \label{fig:infrastructure-architecture}
+\end{figure}
+
+Figure~\ref{fig:infrastructure-architecture} shows the deployment structure of the Digital Farmers' Produce System. Farmers, buyers, and Department of Agriculture personnel access the system using web or mobile browsers through a secure HTTPS connection. Their requests are processed by the web/application server, which handles authentication, user sessions, input validation, and business logic.
+
+The application server communicates with the database layer to store and retrieve user records, product listings, messages, notifications, resource requests, and report data. It also connects to image storage for uploaded product photos and related media. Supporting services such as SMS notifications, monitoring, logging, backup, and recovery improve communication, reliability, and data protection. Overall, the architecture shows that the system is cloud-hosted, centrally managed, and accessible to different user groups through standard browsers.
+
+\FloatBarrier
+
+\subsection{Entity Relationship Diagram}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=0.95\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{Picture/erd.png}
+    \caption{Entity Relationship Diagram}
+    \label{fig:erd}
+\end{figure}
+
+Figure~\ref{fig:erd} presents the database structure of the Digital Farmers' Produce System. The users table serves as the central entity because all major system activities are connected to registered accounts. User records are associated with different roles such as farmer, buyer, DA officer, and administrator. Farmers are linked to product listings, while buyers and farmers are connected through messages and marketplace interactions.
+
+The product-related tables store crop details, product categories, quantities, prices, images, availability information, and posting records. The system also includes tables for messages, conversations, notifications, announcements, resource requests, and system logs. These entities allow the system to support product posting, buyer discovery, user communication, DA monitoring, announcements, and resource request management.
+
+The diagram also shows the relationships among primary keys and foreign keys. These relationships ensure that product listings are connected to the correct farmer, messages are associated with the correct sender and receiver, and resource requests are linked to the farmer who submitted them and the DA officer who processed them. This database design supports data consistency, reporting, and system validation.
+
+\FloatBarrier
+
+\subsection{Use Case Diagram}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=0.85\textwidth,
+        height=0.70\textheight,
+        keepaspectratio
+    ]{Picture/ucd.png}
+    \caption{Use Case Diagram}
+    \label{fig:use-case-diagram}
+\end{figure}
+
+Figure~\ref{fig:use-case-diagram} shows the major functions available to each user role in the Digital Farmers' Produce System. The farmer can manage products by adding, editing, uploading images, and deactivating crop listings. The farmer can also receive notifications, send messages, and submit resource requests.
+
+The buyer can browse and search available products, view product details, communicate with farmers, and receive notifications. Department of Agriculture personnel can manage resource requests, respond to messages, send announcements, generate reports, and export records. The administrator manages user accounts, system configuration, backup and restore functions, SMS notifications, and global announcements.
+
+The use case diagram shows that the system supports the complete workflow from product posting and buyer discovery to communication, government monitoring, reporting, and administrative control.
+
+\FloatBarrier
+
+\subsection{Context Diagram (Level 0)}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=0.90\textwidth,
+        height=0.45\textheight,
+        keepaspectratio
+    ]{Picture/context.png}
+    \caption{Context Diagram (Level 0)}
+    \label{fig:context-diagram}
+\end{figure}
+
+Figure~\ref{fig:context-diagram} presents the Digital Farmers' Produce System as a single process interacting with external users. Farmers send registration details, product posts, product images, messages, and resource requests to the system. In return, they receive approvals, feedback, messages, notifications, and request status updates.
+
+Buyers provide registration information, browsing requests, search requests, and messages. The system returns product listings, product details, status updates, and communication responses. Department of Agriculture personnel provide review decisions, oversight inputs, announcement content, and notification requests. In return, they receive summaries, CSV exports, farmer and buyer information, resource request records, and monitoring data.
+
+This diagram defines the system boundary. Everything inside the central DFPS process belongs to the software, while farmers, buyers, and DA personnel are external actors that exchange data with the system.
+
+\FloatBarrier
+
+\subsection{Data Flow Diagram (Level 1)}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=0.95\textwidth,
+        height=0.42\textheight,
+        keepaspectratio
+    ]{Picture/dfd.png}
+    \caption{Data Flow Diagram (Level 1)}
+    \label{fig:dfd-level1}
+\end{figure}
+
+Figure~\ref{fig:dfd-level1} decomposes the Digital Farmers' Produce System into its major internal processes, external users, and data stores. The 1.0 Auth \& Profile Management process handles user login credentials, role verification, profile access, and session-related activities using the Users \& Profiles data store. This ensures that farmers, buyers, and DA staff can access only the functions allowed for their roles.
+
+The 2.0 Product Posting \& Management process allows farmers to add, update, and manage agricultural product listings. Product details, images, prices, quantities, and availability information are stored in the Products \& Images data store. The 3.0 Marketplace Interaction process allows buyers to browse available products, search listings, view product details, and interact with farmers regarding possible transactions.
+
+The 4.0 Messaging System process supports communication between farmers and buyers. Messages, inquiries, replies, and chat-related records are stored in the Messages \& Chats data store. The 6.0 Notification Service manages alerts and system notifications by storing notification records in the Notifications data store and delivering relevant updates to users.
+
+The diagram also shows the SMS Gateway, which supports the sending of SMS alerts for official announcements and DA-related notifications. The 5.0 Admin \& Broadcast process allows DA staff to create announcements, send broadcast messages, and manage official system updates through the Announcements data store.
+
+Overall, the diagram illustrates how data flows among farmers, buyers, DA staff, system processes, and data stores to support authentication, product posting, marketplace discovery, messaging, notifications, SMS alerts, and administrative announcements.
+
+\FloatBarrier
+
+% =========================================================
+% 7 ASSUMPTIONS AND DEPENDENCIES
+% =========================================================
+
+\section{Assumptions and Dependencies}
+
+The successful implementation and operation of the Digital Farmers' Produce System depend on several technical, organizational, and user-related assumptions. These assumptions define the conditions expected during development, testing, deployment, and actual use of the system.
+
+\subsection{Assumptions}
+
+\begin{enumerate}
+    \item The Municipality of Sinacaban, through the local agriculture office, will support the deployment and use of the system among farmers, buyers, and DA/MAO personnel.
+    \item Farmers, buyers, and DA/MAO staff will be willing to participate in system orientation, user testing, and pilot implementation.
+    \item Farmers will provide accurate and updated information about their available produce, including crop name, quantity, price, location, and harvest schedule.
+    \item Buyers will use the platform to search for available crops and contact farmers directly for possible transactions.
+    \item DA/MAO staff will use the system to monitor crop listings, manage resource requests, send announcements, and generate basic reports.
+    \item Users will have access to at least a basic smartphone, tablet, laptop, or desktop computer with a modern web browser.
+    \item Internet connectivity will be available during normal system use, although intermittent connectivity is expected in some rural areas.
+    \item SMS notification support will help reach farmers who have limited internet access or use basic mobile phones.
+    \item The system will initially support agricultural products and related resource requests only.
+    \item The pilot implementation will focus on the Municipality of Sinacaban and may later be expanded to nearby municipalities after further evaluation.
+\end{enumerate}
+
+\subsection{Dependencies}
+
+\begin{enumerate}
+    \item \textbf{Cloud Hosting Provider.} The system depends on the availability and performance of the selected hosting provider, including web server access, domain management, SSL certificate support, database hosting, and backup services.
+    
+    \item \textbf{MySQL Database.} The system depends on a MySQL database to store user accounts, product listings, categories, messages, notifications, resource requests, audit logs, and report data.
+    
+    \item \textbf{PHP Runtime and Flight Microframework.} The backend depends on PHP 8.x and the Flight microframework for routing, controller dispatch, and server-side request handling.
+    
+    \item \textbf{Bootstrap and Browser Support.} The user interface depends on Bootstrap 5, HTML, CSS, and JavaScript. Users must access the system through updated versions of common browsers.
+    
+    \item \textbf{HTTPS/SSL Certificate.} Secure system access depends on proper HTTPS configuration.
+    
+    \item \textbf{GSM/SMS Gateway.} SMS notifications depend on the availability and configuration of the GSM module, SIM card, signal coverage, and Node.js SMS server.
+    
+    \item \textbf{User Data Accuracy.} The usefulness of reports, dashboards, and stock monitoring depends on the accuracy and timeliness of information entered by farmers and DA/MAO staff.
+    
+    \item \textbf{Local Government Support.} Continued adoption depends on institutional support from the local agriculture office.
+    
+    \item \textbf{Device and Connectivity Availability.} The system depends on users having access to compatible devices and sufficient internet or mobile signal coverage.
+    
+    \item \textbf{Security Maintenance.} The system depends on regular security checks, updates, backups, and monitoring.
+\end{enumerate}
+
+% =========================================================
+% 8 APPENDICES
+% =========================================================
+
+\section{Appendices}
+
+\subsection{Glossary}
+
+\begin{longtable}{p{4cm}p{10cm}}
+\caption{Glossary of Terms}
+\label{table:glossary}\\
+\hline
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+\endfirsthead
+
+\hline
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+\endhead
+
+Admin & A system user responsible for managing configuration, user accounts, data quality, and overall system administration. \\
+
+Agri Officer / DA Officer & A Department of Agriculture or Municipal Agriculture Office staff member who monitors crop listings, manages resource requests, sends announcements, and generates reports. \\
+
+Buyer & A user such as a trader, retailer, institutional buyer, or consumer who searches for available agricultural products and contacts farmers through the system. \\
+
+Crop Listing & A product entry posted by a farmer that includes crop name, category, quantity, price, unit, location, image, and availability details. \\
+
+CSV Export & A downloadable comma-separated values file generated by the system for reporting or offline spreadsheet analysis. \\
+
+DA & Department of Agriculture. \\
+
+DFPS & Digital Farmers' Produce System, the cloud-based agricultural platform developed in this project. \\
+
+Farmer & A registered user who can post produce, manage crop listings, respond to messages, and submit resource requests. \\
+
+GSM Module & A hardware device used to send SMS messages through a mobile network. \\
+
+LGU & Local Government Unit. \\
+
+Market Linkage & The connection between farmers and potential buyers that allows produce to be discovered, negotiated, and sold. \\
+
+PWA & Progressive Web App, a web application designed to work on browsers and mobile devices with app-like behavior. \\
+
+RBAC & Role-Based Access Control, a security method that limits system access based on user roles. \\
+
+Resource Request & A request submitted by a farmer for agricultural support such as seeds, fertilizer, technical assistance, or subsidy-related support. \\
+
+SRS & System Requirements Specification. \\
+
+UI/UX & User Interface and User Experience. \\
+
+\hline
+\hline
+\end{longtable}
+
+\subsection{Traceability Matrix}
+
+The traceability matrix maps each functional requirement to its corresponding design element and test case. This ensures that every major requirement has a related system component and can be validated during testing.
+
+\begin{longtable}{p{2.2cm}p{4.2cm}p{4.4cm}p{3.2cm}}
+\caption{Requirements Traceability Matrix}
+\label{table:traceability-matrix}\\
+\hline
+\hline
+\textbf{Requirement ID} & \textbf{Requirement} & \textbf{Design Reference} & \textbf{Test Case ID} \\
+\hline
+\endfirsthead
+
+\hline
+\hline
+\textbf{Requirement ID} & \textbf{Requirement} & \textbf{Design Reference} & \textbf{Test Case ID} \\
+\hline
+\endhead
+
+FR-01 & Authentication and RBAC & Login module, session handling, role-based dashboards & TC-01 Login and role access test \\
+
+FR-02 & Product Categories & Product category table, category forms, filter controls & TC-02 Category loading and uniqueness test \\
+
+FR-03 & Farmer Listings CRUD & Farmer product management module, image upload, listing forms & TC-03 Product listing CRUD test \\
+
+FR-04 & Buyer Search and Discovery & Buyer product search page, filters, sorting, pagination & TC-04 Search, filter, and pagination test \\
+
+FR-05 & Messaging & Inbox interface, message sending form, conversation access rules & TC-05 Messaging test \\
+
+FR-06 & Resource Requests & Farmer request form, DA request review page, status update workflow & TC-06 Resource request workflow test \\
+
+FR-07 & DA Dashboard and Metrics & DA dashboard, product summaries, category metrics, request summaries & TC-07 Dashboard accuracy and load test \\
+
+FR-08 & CSV Export & Product export route and filtered CSV generation & TC-08 CSV export test \\
+
+FR-09 & Validation and CSRF & Server-side validation, CSRF tokens, protected form submission & TC-09 Validation and CSRF test \\
+
+FR-10 & Flash Messaging and UX & Success/error alerts, Bootstrap forms and tables & TC-10 User feedback message test \\
+
+FR-11 & SMS Notifications & SMS gateway, announcement module, DA subsidy notification workflow & TC-11 SMS notification test \\
+
+\hline
+\hline
+\end{longtable}
+
+\subsection{Change History}
+
+\begin{table}[htbp]
+\centering
+\caption{Change History}
+\label{table:change-history}
+\begin{tabular}{p{3cm}p{2cm}p{8.5cm}}
+\hline
+\hline
+\textbf{Date} & \textbf{Version} & \textbf{Description / Changes Made} \\
+\hline
+2025-09-23 & 1.0 & Initial draft of the System Requirements Specification. Included the project purpose, scope, user classes, operating environment, functional requirements, and non-functional requirements. \\
+
+2025-12-31 & 1.1 & Added language selection support and SMS notification requirement to improve accessibility for local users and farmers without smartphones. \\
+
+2026-04-20 & 1.2 & Finalized Resource Request requirement and documentation. Clarified DA/MAO approval and rejection workflow for farmer requests. \\
+
+2026-05-09 & 1.3 & Completed assumptions, dependencies, glossary, traceability matrix, and change history. Removed duplicate assumptions section and replaced remaining placeholder text. \\
+\hline
+\hline
+\end{tabular}
+\end{table}
+
+\end{document}
